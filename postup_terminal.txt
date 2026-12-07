@@ -1,0 +1,997 @@
+    1  sudo apt install docker.io -y
+    2  SHUTDOWN
+    3  poweroff localhost:8080
+    4  poweroff
+    5  localhost:8080
+    6  docker stop $(docker ps -q)  # zastavit běžící kontejnery
+    7  docker rm $(docker ps -aq)   # smazat všechny kontejnery
+    8  docker rmi b0nam/docker-doom    # smazat image hry DOOM
+    9  docker run -d -p 8080:8080 b0nam/docker-doom
+   10  localhost:8080
+   11  mkdir flask-it-facts
+   12  cd flask-it-facts
+   13  from flask import Flask, render_template
+   14  nano app.py
+   15  mkdir templates
+   16  nano templates/index.html
+   17  nano requirements.txt
+   18  nano Dockerfile
+   19  docker build -t flask-it-facts .
+   20  docker images
+   21  docker run -d --name itfakta -p 8080:8080 flask-it-facts
+   22  docker ps
+   23  http://localhost:8080
+   24  docker ps -a
+   25  mkdir flask-it-facts
+   26  docker ps -a
+   27  nano templates/index.html
+   28  nano app.py
+   29  mkdir flask-it-facts
+   30  cd flask-it-facts
+   31  nano app.py
+   32  docker stop itfakta
+   33  docker rm itfakta
+   34  docker rmi flask-it-facts
+   35  mkdir tk-gui-app
+   36  cd tk-gui-app
+   37  nano app.py
+   38  nano Dockerfile
+   39  xhost +local:
+   40  [200~docker build -t tk-gui-app .
+   41  docker build -t tk-gui-app .
+   42  docker run     -e DISPLAY=$DISPLAY     -v /tmp/.X11-unix:/tmp/.X11-unix     --name tk-gui-app     tk-gui-app
+   43  docker run     -e DISPLAY=$DISPLAY     -v /tmp/.X11-unix:/tmp/.X11-unix     --name tk-gui-app     tk-gui-app
+   44  xhost +local:
+   45  docker start -a tk-gui-app
+   46  docker rm -f tk-gui-app
+   47  docker rmi tk-gui-app
+   48  xhost -local:
+   49  docker images
+   50  docker ps -a
+   51  docker start tk-gui-app 
+   52  xhost -local:
+   53  docker rmi tk-gui-app
+   54  docker rmi tk-gui-app:latest
+   55  docker container prune
+   56  ls
+   57  cd tk-gui-app/
+   58  ls
+   59  cat app.py 
+   60  cat Dockerfile 
+   61  docker run -e DISPLAY=$DISPLAY     -v /tmp/.X11-unix:/tmp/.X11-unix     --name tk-gui-app tk-gui-app
+   62  docker build -t tk-gui-app .
+   63  docker run -e DISPLAY=$DISPLAY     -v /tmp/.X11-unix:/tmp/.X11-unix     --name tk-gui-app tk-gui-app
+   64  xhost +local:
+   65  docker run -e DISPLAY=$DISPLAY     -v /tmp/.X11-unix:/tmp/.X11-unix     --name tk-gui-app tk-gui-app
+   66  docker rm tk-gui-app 
+   67  docker rmi tk-gui-app:latest 
+   68  docker rmi tk-gui-app
+   69  ¨ls
+   70  ls
+   71  docker build -t tk-gui-app .
+   72  xhost +local:
+   73  docker run -e DISPLAY=$DISPLAY     -v /tmp/.X11-unix:/tmp/.X11-unix     --name tk-gui-app tk-gui-app
+   74  mkdir -p flask-mariadb-app/app/templates
+   75  mkdir -p flask-mariadb-app/db
+   76  cd flask-mariadb-app
+   77  nano db/facts.csv
+   78  nano db/init.sql
+   79  nano db/Dockerfile
+   80  nano app/requirements.txt
+   81  nano app/app.py
+   82  nano app/templates/index.html
+   83  nano app/Dockerfile
+   84  nano docker-compose.yml
+   85  docker-compose up --build -d
+   86  sudo lsof -i :8080
+   87  docker-proxy   PID xyz   ...   TCP *:8080
+   88  docker ps -a
+   89  docker ps
+   90  docker logs web
+   91  docker logs flask-mariadb-app-web-1
+   92  Running on http://0.0.0.0:8080
+   93  sudo lsof -i :8080
+   94  docker ps
+   95  docker logs web
+   96  sudo lsof -i :8080
+   97  docker-compose down -v
+   98  docker pull mathes2/rid_sk2:001
+   99  docker run -d --name arthur1_sk2 mathes2/rid_sk2:001
+  100  docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' arthur1_sk2
+  101  docker inspect arthur1_sk2 | grep -i "ExposedPorts" -A 2
+  102  docker logs arthur1_sk2
+  103  docker run -d --name arthur2_sk2 -p 5090:8000 mathes2/rid_sk2:001
+  104  -p 5090:5000
+  105  python3 -m venv venv
+  106  source venv/bin/activate
+  107  venv\Scripts\activate
+  108  docker inspect mathes2/rid_sk2:001 | grep -i cmd -A 2
+  109  docker cp arthur1_sk2:/app ./local_app
+  110  pip install -r requirements.txt
+  111  python app.py
+  112  Running on http://127.0.0.1:8000
+  113  docker exec -it arthur1_sk2 sh
+  114  flask-mariadb-app/
+  115  ├── app/
+  116  │   ├── app.py
+  117  │   ├── requirements.txt
+  118  │   └── templates/
+  119  │       └── index.html
+  120  ├── db/
+  121  │   ├── Dockerfile
+  122  │   ├── init.sql
+  123  │   └── facts.csv
+  124  └── docker-compose.yml
+  125  flask-mariadb-app
+  126  flask-mariadb-app/
+  127  ├── app/
+  128  │   ├── app.py
+  129  │   ├── requirements.txt
+  130  │   └── templates/
+  131  │       └── index.html
+  132  ├── db/
+  133  │   ├── Dockerfile
+  134  │   ├── init.sql
+  135  │   └── facts.csv
+  136  └── docker-compose.yml
+  137  mkdir flask-mariadb-app
+  138  cd flask-mariadb-app
+  139  mkdir app
+  140  mkdir app/templates
+  141  mkdir db
+  142  nano db/facts.csv
+  143  nano db/init.sql
+  144  nano db/Dockerfile
+  145  nano app/app.py
+  146  nano app/requirements.txt
+  147  nano app/templates/index.html
+  148  nano app/Dockerfile
+  149  nano docker-compose.yml
+  150  docker-compose up --build -d
+  151  docker ps -a
+  152  docker stop $(docker ps -aq)
+  153  docker rm $(docker ps -aq)
+  154  docker rmi $(docker images -q)
+  155  docker volume prune -f
+  156  docker network prune -f
+  157  docker ps -a
+  158  mkdir flask-mariadb-app
+  159  cd flask-mariadb-app
+  160  docker ps -a
+  161  mkdir app
+  162  mkdir app/templates
+  163  mkdir db
+  164  nano db/facts.csv
+  165  nano db/init.sql
+  166  nano db/Dockerfile
+  167  nano app/app.py
+  168  nano app/requirements.txt
+  169  a
+  170  nano app/templates/index.html
+  171  nano app/Dockerfile
+  172  nano docker-compose.yml
+  173  docker-compose up --build -d
+  174  ip a
+  175  gcc
+  176  gcc --help
+  177  gcc a.c -o ./a
+  178  gcc a.c -o a
+  179  gcc a.c -o a int var;
+  180  var = 3;
+  181  var = var * var;
+  182  /* var = var + var; */
+  183  /*
+  184  var = var / var;
+  185  var = var % var;
+  186  */
+  187  var = var - 1;
+  188  gcc a.c -o ./a int var;
+  189  var = 3;
+  190  var = var * var;
+  191  /* var = var + var; */
+  192  /*
+  193  var = var / var;
+  194  var = var % var;
+  195  */
+  196  var = var - 1;
+  197  *gcc a.c -o ./a
+  198  *gcc a.c -o ./a int var;
+  199  var = 3;
+  200  var = var * var;
+  201  /* var = var + var; */
+  202  /*
+  203  var = var / var;
+  204  var = var % var;
+  205  */
+  206  var = var - 1;
+  207  gcc a.c -o a int var;
+  208  var = 3;
+  209  var = var * var;
+  210  /* var = var + var; */
+  211  /*
+  212  var = var / var;
+  213  var = var % var;
+  214  */
+  215  var = var - 1;
+  216  gcc a.c -o a #include <stdio.h>
+  217  int main(void)
+  218  {     int a, b, c;     a = -1;     b = 2;     if(a);           a--;     if(b);            b++;     c = a * b;          printf("%d", c
+  219  gcc a.c -o a #include <stdio.h>
+  220  int main(void)
+  221  {
+  222      int a, b, c;
+  223      a = -1;
+  224      b = 2;
+  225      if(a)
+  226            a--;
+  227      if(b)
+  228             b++;
+  229      c = a * b;
+  230      
+  231      printf("%d", c);
+  232      return 0;
+  233  }
+  234  gcc a.c -o a
+  235  gcc a.c -o /.a
+  236  *gcc a.c -o .a
+  237  gcc a.c -o .a
+  238  gcc a.c -o a
+  239  git clone https://github.com/mathes2/C_RUN.git
+  240  cd C_RUN
+  241  cat README.md
+  242  gcc main.c -o run
+  243  ./run
+  244  git log --reverse
+  245  git clone https://github.com/mathes2/C_RUN.git
+  246  cd C_RUN
+  247  git clone https://github.com/mathes2/C_RUN.git
+  248  cd C_RUN
+  249  ls
+  250  cat README.md
+  251  less README.md
+  252  git clone https://github.com/mathes2/C_RUN.git
+  253  cd C_RUN
+  254  ls
+  255  cat README.md
+  256  gcc main.c -o run
+  257  grep -r FLAG .
+  258  strings run | grep FLAG
+  259  nano main.c
+  260  [200~python app.py~
+  261  python app.py
+  262  cd Plocha
+  263  cd python app.py
+  264  flask run
+  265  apt install python3-flask
+  266  sudo apt update
+  267  sudo apt install python3-flask
+  268  python app.py
+  269  from flask import jsonify
+  270  python --version
+  271  python3 --version
+  272  pip install flask
+  273  python -m pip install flask
+  274  app.py
+  275  pip show flask
+  276  python -m pip install flask
+  277  py -m pip install flask
+  278  python -m ensurepip --upgrade
+  279  python -m pip install flask
+  280  python -m pip show flask
+  281  python3 -m pip install flask
+  282  sudo apt update
+  283  sudo apt install python3-pip
+  284  python3 -m pip show flask
+  285  python3 app.py
+  286  mkdir moje_api
+  287  cd moje_api
+  288  python3 -m venv venv
+  289  source venv/bin/activate
+  290  pip install flask
+  291  nano app.py
+  292  python app.py
+  293  app.run(host="0.0.0.0", port=5000)
+  294  nano app.py
+  295  python app.py
+  296  cd ~/projekt
+  297  curl -I https://www.sosehl.cz/
+  298  curl -I  http://89.221.223.46:8080
+  299  curl I -  http://192.168.135.12:5002
+  300  curl I-  http://192.168.135.12:5002
+  301  curl I- http://89.221.223.46:8080
+  302  curl -I http://89.221.223.46:8080
+  303  curl -I  https://www.sosehl.cz/about
+  304  curl -I  http://89.221.223.46:8080/weather_api
+  305  curl -Ihttp://89.221.223.46:8080
+  306  curl -I http://89.221.223.46:8080
+  307  curl -I http://192.168.135.12:5002
+  308  git clone https://github.com/mathes2/JS_RUN.git
+  309  cd JS_RUN
+  310  grep -r FLAG .
+  311  grep -r http .
+  312  cd JS_RUN
+  313  git log --reverse --pretty=format:"%cd" --date=iso | head -n 1
+  314  git log -1 --pretty=format:"%an"
+  315  git log --all --grep="vytvoren README.md se zadanim ulohy"
+  316  git show 6c2ec01bfb4af3f06d8de8ccdd60bb625cac7363 --no-patch --pretty=format:"%s"
+  317  docker run -it --rm --name suid2-ukol -e STUDENT_USER=$USER mathes2/it-ctf-suid2:latest
+  318  pip install locust
+  319  locust --version
+  320  source ~/pwn_env/bin/activate
+  321  pip install locust
+  322  docker run -it --rm --name suid2-ukol -e STUDENT_USER=$USER mathes2/it-ctf-suid2:latest
+  323  docker stop suid2-ukol
+  324  docker run -it --rm --name suid2-ukol -e STUDENT_USER=$USER mathes2/it-ctf-suid2:latest
+  325  docker exec -it suid2-ukol bash
+  326  docker stop suid2-ukol
+  327  docker run -it --rm --name suid2-ukol -e STUDENT_USER=$USER mathes2/it-ctf-suid2:latest
+  328  exit
+  329  python debug.py
+  330  python
+  331  import requests
+  332  from bs4 import BeautifulSoup
+  333  url = 'https://www.ceskenoviny.cz/'
+  334  headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'}
+  335  response = requests.get(url, headers=headers)
+  336  soup = BeautifulSoup(response.text, 'html.parser')
+  337  # Diagnostic - vypis vsechny h1/h2/h3
+  338  for tag in ['h1', 'h2', 'h3']:;     items = soup.find_all(tag)
+  339  pyside6-uic mainwindow.ui -o MainWindow.py
+  340  source .venv/bin/activate
+  341  pyside6-uic mainwindow.ui -o MainWindow.py
+  342  source .venv/bin/activate
+  343  ls .venv
+  344  ls .venv/bin
+  345  install Pyside6
+  346  rm -rf .venv 
+  347  python3 -m venv .venv 
+  348  source .venv/bin/activate 
+  349  pip install pyside6 
+  350  pyside6-uic mainwindow.ui -o MainWindow.py
+  351  qtcreator
+  352  mkdir Kubernetes
+  353  cd Kubernetes
+  354  python3 -m venv .venv
+  355  source .venv/bin/activate
+  356  pip install flask
+  357  from flask import Flask
+  358  pip install flask
+  359  from flask import Flask
+  360  app = Flask(__name__)
+  361  @app.route('/')
+  362  def hello():
+  363  if __name__ == '__main__':;     app.run(host='0.0.0.0', port=8080)
+  364  nano app.py
+  365  python3 app.py
+  366  nano ap
+  367  nano ap_err.py
+  368  python3 app_err.py
+  369  deactivate 
+  370  mkdir Kubernetes
+  371  cd Kubernetes
+  372  python3 -m venv .venv
+  373  source .venv/bin/activate
+  374  pip install flask
+  375  nano app.py
+  376  python3 app.py
+  377  nano app_err.py
+  378  python3 app_err.py
+  379  deactivate 
+  380  exit
+  381  docker stop $(docker ps -q)
+  382  docker container prune
+  383  docker pull mathes2/hello-world-flask
+  384  docker images
+  385  docker run -d --name hwf mathes2/hello-world-flask
+  386  docker logs hwf
+  387  ip a
+  388  docker exec -it hwf bash
+  389  docker stop hwf
+  390  docker ps -a
+  391  docker start hwf
+  392  docker ps -a
+  393  docker stop hwf
+  394  docker rm hwf
+  395  docker rmi --force mathes2/hello-world-flask:latest
+  396  exit
+  397  mathes2/hello-world-flask
+  398  pip install PySide6
+  399  git init
+  400  touch .gitignore
+  401  nano .gitignore
+  402  git add .gitignore
+  403  git commit -m "Initial project setup"
+  404  pip freeze > requirements.txt
+  405  cat requirements.txt
+  406  git add requirements.txt
+  407  git commit -m "Added requirements.txt"
+  408  git add bmi_c.py
+  409  mkdir -p ~/projekty/BMI
+  410  cd ~/projekty/BMI
+  411  python3 -m venv .venv
+  412  source .venv/bin/activate
+  413  pip install --upgrade pip
+  414  pip install PySide6
+  415  pip freeze > requirements.txt
+  416  cat requirements.txt
+  417  git init
+  418  cat > .gitignore << 'EOF'
+  419  .venv/
+  420  .idea/
+  421  __pycache__/
+  422  *.pyc
+  423  EOF
+  424  git add .gitignore requirements.txt
+  425  git commit -m "Inicializace projektu, gitignore a requirements.txt"
+  426  cat > bmi_c.py << 'EOF'
+  427  class BMI:
+  428      def __init__(self, hmotnost, vyska):
+  429          self.hmotnost = hmotnost
+  430          self.vyska = vyska
+  431      def vypocti(self):
+  432          return self.hmotnost / (self.vyska ** 2)
+  433      def get_kategorie(self):
+  434          if self.vypocti() < 16.5:
+  435              return "těžká podvýživa"
+  436          elif self.vypocti() < 18.5:
+  437              return "podváha"
+  438          elif self.vypocti() < 25:
+  439              return "ideální váha"
+  440          elif self.vypocti() < 30:
+  441              return "nadváha"
+  442          elif self.vypocti() < 35:
+  443              return "mírná obezita"
+  444          elif self.vypocti() < 40:
+  445              return "střední obezita"
+  446          else:
+  447              return "morbidní obezita"
+  448  EOF
+  449  git add bmi_c.py
+  450  git commit -m "Přidán backend bmi_c.py pro výpočet BMI"
+  451  cat > bmi.ui << 'EOF'
+  452  <?xml version="1.0" encoding="UTF-8"?>
+  453  <ui version="4.0">
+  454   <class>MainWindow</class>
+  455   <widget class="QMainWindow" name="MainWindow">
+  456    <property name="windowTitle">
+  457     <string>BMI Kalkulačka</string>
+  458    </property>
+  459    <widget class="QWidget" name="centralwidget">
+  460     <layout class="QVBoxLayout" name="verticalLayout">
+  461      <item>
+  462       <layout class="QFormLayout" name="formLayout">
+  463        <item row="0" column="0">
+  464         <widget class="QLabel" name="labelHmotnost">
+  465          <property name="text"><string>Hmotnost (kg):</string></property>
+  466         </widget>
+  467        </item>
+  468        <item row="0" column="1">
+  469         <widget class="QDoubleSpinBox" name="spinHmotnost">
+  470          <property name="maximum"><double>300.000000000000000</double></property>
+  471          <property name="value"><double>70.000000000000000</double></property>
+  472         </widget>
+  473        </item>
+  474        <item row="1" column="0">
+  475         <widget class="QLabel" name="labelVyska">
+  476          <property name="text"><string>Výška (m):</string></property>
+  477         </widget>
+  478        </item>
+  479        <item row="1" column="1">
+  480         <widget class="QDoubleSpinBox" name="spinVyska">
+  481          <property name="decimals"><number>2</number></property>
+  482          <property name="maximum"><double>2.500000000000000</double></property>
+  483          <property name="value"><double>1.750000000000000</double></property>
+  484         </widget>
+  485        </item>
+  486       </layout>
+  487      </item>
+  488      <item>
+  489       <widget class="QPushButton" name="btnVypocitat">
+  490        <property name="text"><string>Vypočítat BMI</string></property>
+  491       </widget>
+  492      </item>
+  493      <item>
+  494       <widget class="QLabel" name="labelVysledek">
+  495        <property name="text"><string>Výsledek se zobrazí zde</string></property>
+  496        <property name="alignment"><set>Qt::AlignCenter</set></property>
+  497       </widget>
+  498      </item>
+  499     </layout>
+  500    </widget>
+  501    <widget class="QMenuBar" name="menubar">
+  502     <property name="geometry">
+  503      <rect><x>0</x><y>0</y><width>400</width><height>21</height></rect>
+  504     </property>
+  505     <widget class="QMenu" name="menuFile">
+  506      <property name="title"><string>File</string></property>
+  507      <addaction name="actionEnd"/>
+  508     </widget>
+  509     <widget class="QMenu" name="menuHelp">
+  510      <property name="title"><string>Help</string></property>
+  511      <addaction name="actionDocumentation"/>
+  512      <addaction name="actionAbout"/>
+  513     </widget>
+  514     <addaction name="menuFile"/>
+  515     <addaction name="menuHelp"/>
+  516    </widget>
+  517    <widget class="QStatusBar" name="statusbar"/>
+  518    <action name="actionEnd">
+  519     <property name="text"><string>End</string></property>
+  520    </action>
+  521    <action name="actionDocumentation">
+  522     <property name="text"><string>Documentation</string></property>
+  523    </action>
+  524    <action name="actionAbout">
+  525     <property name="text"><string>About</string></property>
+  526    </action>
+  527   </widget>
+  528   <resources/>
+  529   <connections/>
+  530  </ui>
+  531  EOF
+  532  git add bmi.ui
+  533  git commit -m "Přidán návrh GUI (bmi.ui) s menu, statusbarem a formulářem"
+  534  pyside6-uic bmi.ui -o ui_bmi.py
+  535  cat ui_bmi.py | head -20
+  536  git add ui_bmi.py
+  537  git commit -m "Vygenerován ui_bmi.py pomocí pyside6-uic"
+  538  cat > bmi.py << 'EOF'
+  539  import sys
+  540  from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox
+  541  from ui_bmi import Ui_MainWindow
+  542  from bmi_c import BMI
+  543  class BmiApp(QMainWindow):
+  544      def __init__(self):
+  545          super().__init__()
+  546          self.ui = Ui_MainWindow()
+  547          self.ui.setupUi(self)
+  548          # propojení signálů se sloty
+  549          self.ui.btnVypocitat.clicked.connect(self.vypocitej_bmi)
+  550          self.ui.actionEnd.triggered.connect(self.close)
+  551          self.ui.actionDocumentation.triggered.connect(self.zobraz_dokumentaci)
+  552          self.ui.actionAbout.triggered.connect(self.zobraz_about)
+  553      def vypocitej_bmi(self):
+  554          hmotnost = self.ui.spinHmotnost.value()
+  555          vyska = self.ui.spinVyska.value()
+  556          if vyska == 0:
+  557              self.ui.labelVysledek.setText("Výška nesmí být 0.")
+  558              self.statusBar().showMessage("Chyba výpočtu", 5000)
+  559              return
+  560          bmi = BMI(hmotnost, vyska)
+  561          hodnota = bmi.vypocti()
+  562          kategorie = bmi.get_kategorie()
+  563          self.ui.labelVysledek.setText(f"BMI: {hodnota:.2f}  ({kategorie})")
+  564          self.statusBar().showMessage("Výpočet dokončen", 5000)
+  565      def zobraz_dokumentaci(self):
+  566          QMessageBox.information(
+  567              self,
+  568              "Dokumentace",
+  569              "BMI kalkulačka:\nZadejte hmotnost (kg) a výšku (m) a stiskněte "
+  570              "tlačítko 'Vypočítat BMI'."
+  571          )
+  572      def zobraz_about(self):
+  573          QMessageBox.information(
+  574              self,
+  575              "O aplikaci",
+  576              "BMI Kalkulačka\nVytvořeno v PySide6\nAutor: Tvoje jméno"
+  577          )
+  578  if __name__ == "__main__":
+  579      app = QApplication(sys.argv)
+  580      window = BmiApp()
+  581      window.show()
+  582      sys.exit(app.exec())
+  583  EOF
+  584  git add bmi.py
+  585  git commit -m "Vytvořena třída BmiApp propojující GUI s bmi_c.py"
+  586  python bmi.py
+  587  find ~ -iname "BMI*" -maxdepth 5 2>/dev/null
+  588  python bmi.py
+  589  git log --oneline
+  590  cd ~/projekty
+  591  zip -r BMI_tvoje_jmeno.zip BMI -x "BMI/.venv/*" -x "BMI/.idea/*"
+  592  docker ps -a
+  593  cd Kubernetes
+  594  ls
+  595  cat > Dockerfile_err << 'EOF'
+  596  FROM python:3.11
+  597  WORKDIR /app
+  598  COPY . /app
+  599  RUN pip install flask
+  600  EXPOSE 8080
+  601  CMD ["python3", "app_err.py"]
+  602  EOF
+  603  docker build --file Dockerfile_err --tag hello-world-flask-err .
+  604  cat > Dockerfile << 'EOF'
+  605  FROM python:3.11
+  606  WORKDIR /app
+  607  COPY . /app
+  608  RUN pip install flask
+  609  EXPOSE 8080
+  610  CMD ["python3", "app.py"]
+  611  EOF
+  612  docker build --tag hello-world-flask .
+  613  docker images
+  614  docker tag hello-world-flask-err mathes2/hello-world-flask-err
+  615  docker tag hello-world-flask mathes2/hello-world-flask
+  616  docker run --name hwfe -p 8080:8080 --network=host mathes2/hello-world-flask-err
+  617  curl localhost:8080
+  618  docker rm -f hwfe
+  619  docker run -d --name hwf -p 8080:8080 mathes2/hello-world-flask
+  620  docker rm -f hwf
+  621  exit
+  622  cd Kubernetes
+  623  minikube start
+  624  alias kubectl="minikube kubectl --"
+  625  kubectl get nodes
+  626  minikube start
+  627  minikube status
+  628  kubectl get nodes
+  629  minikube stop
+  630  minikube start
+  631  cd kubernetes
+  632  cd Kubernetes
+  633  minikube start
+  634  df -h ~
+  635  free -h
+  636  minikube logs | tail -n 50
+  637  minikube delete
+  638  minikube start
+  639  alias kubectl="minikube kubectl --"
+  640  minikube status
+  641  minikube stop
+  642  cd Kubernetes
+  643  minikube status
+  644  minikube start
+  645  minikube status
+  646  alias kubectl="minikube kubectl --"
+  647  kubectl get nodes
+  648  cat > deployment.yaml << 'EOF'
+  649  apiVersion: apps/v1
+  650  kind: Deployment
+  651  metadata:
+  652    name: hello-minikube
+  653    labels:
+  654      app: hello-minikube
+  655  spec:
+  656    replicas: 4
+  657    selector:
+  658      matchLabels:
+  659        app: hello-minikube
+  660    template:
+  661      metadata:
+  662        labels:
+  663          app: hello-minikube
+  664      spec:
+  665        containers:
+  666        - name: hello-world-flask
+  667          image: mathes2/hello-world-flask-err
+  668          ports:
+  669          - containerPort: 8080
+  670  ---
+  671  apiVersion: v1
+  672  kind: Service
+  673  metadata:
+  674    name: hello-minikube
+  675  spec:
+  676    type: LoadBalancer
+  677    ports:
+  678    - port: 8080
+  679      targetPort: 8080
+  680      nodePort: 30000
+  681    selector:
+  682      app: hello-minikube
+  683  EOF
+  684  kubectl apply -f deployment.yaml
+  685  kubectl get pods
+  686  ip a
+  687  cat > pfw.script << 'EOF'
+  688  #!/bin/bash
+  689  while true; do
+  690    minikube kubectl -- port-forward --address localhost,192.168.135.23 svc/hello-minikube 7080:8080
+  691    echo "Port-forward stopped. Restarting in 1 seconds..."
+  692    sleep 1
+  693  done
+  694  EOF
+  695  cat pfw.script
+  696  minikube service hello-minikube --url
+  697  minikube stop
+  698  minikube delete --all
+  699  exit
+  700  cd Kubernetes
+  701  chmod 700 pfw.script && ./pfw.script
+  702  minikube stop
+  703  minikube delete --all
+  704  exit
+  705  cd Kubernetes
+  706  minikube dashboard
+  707  minikube stop
+  708  minikube delete --all
+  709  exit
+  710  docker --version
+  711  git config --global user.name "pecenkaa23"
+  712  git config --global user.email "pecenkaa23@sosehl.onmicrosoft.com"
+  713  cd ~
+  714  mkdir docker-test
+  715  cd docker-test
+  716  git init
+  717  touch ANSWERS.txt
+  718  docker run -d --name test1 mathes2/docker_test_3:latest
+  719  docker ps
+  720  docker ps -a
+  721  docker exec -it test1 bash
+  722  cd ~/docker-test
+  723  echo "FLAG{d0ck3r_3x3c_m4st3r_2026}" > ANSWERS.txt
+  724  git add ANSWERS.txt
+  725  git commit -m "task1"
+  726  echo "/data/app_port.txt" >> ANSWERS.txt
+  727  git add ANSWERS.txt
+  728  git commit -m "task2"
+  729  echo 40000 > /tmp/app_port.txt
+  730  docker create --name task3 -p 8080:40000 mathes2/docker_test_3:latest
+  731  docker cp /tmp/app_port.txt task3:/data/app_port.txt
+  732  docker start task3
+  733  curl localhost:8080
+  734  cat >> ANSWERS.txt << 'EOF'
+  735  TASK3:
+  736  echo 40000 > /tmp/app_port.txt
+  737  docker create --name task3 -p 8080:40000 mathes2/docker_test_3:latest
+  738  docker cp /tmp/app_port.txt task3:/data/app_port.txt
+  739  docker start task3
+  740  EOF
+  741  git add ANSWERS.txt
+  742  git commit -m "task3"
+  743  docker volume create portdata
+  744  docker run --rm -v portdata:/data --entrypoint sh mathes2/docker_test_3:latest -c 'echo 40001 > /data/app_port.txt'
+  745  docker run -d --name task4 -v portdata:/data -p 8081:40001 mathes2/docker_test_3:latest
+  746  curl localhost:8081
+  747  cat >> ANSWERS.txt << 'EOF'
+  748  TASK4:
+  749  docker volume create portdata
+  750  docker run --rm -v portdata:/data --entrypoint sh mathes2/docker_test_3:latest -c 'echo 40001 > /data/app_port.txt'
+  751  docker run -d --name task4 -v portdata:/data -p 8081:40001 mathes2/docker_test_3:latest
+  752  EOF
+  753  git add ANSWERS.txt
+  754  git commit -m "task4"
+  755  docker ps
+  756  git log --oneline
+  757  cat ANSWERS.txt
+  758  curl localhost:8080
+  759  curl localhost:8081
+  760  curl localhost:8080
+  761  curl localhost:8081
+  762  docker inspect task3 --format '{{.Mounts}}'
+  763  docker inspect task4 --format '{{.Mounts}}'
+  764  cd ~/docker-test
+  765  cat ANSWERS.txt
+  766  git status
+  767  git show --stat HEAD
+  768  git ls-files
+  769  docker rm -f task3 task4 test1
+  770  docker volume rm portdata
+  771  rm /tmp/app_port.txt
+  772  docker rmi mathes2/docker_test_3:latest
+  773  cd ~
+  774  rm -rf ~/docker-test
+  775  docker ps -a
+  776  docker volume ls
+  777  ls ~
+  778  minikube status
+  779  kubectl get deployment
+  780  minikube start
+  781  minikube start --driver=docker
+  782  sudo usermod -aG docker $USER && newgrp docker
+  783  minikube start --driver=docker
+  784  minikube status
+  785  kubectl get nodes
+  786  kubectl create deployment hello-minikube --image=kicbase/echo-server:1.0
+  787  kubectl scale deployment hello-minikube --replicas=4
+  788  kubectl get deployment
+  789  kubectl get deployment hello-minikube -w
+  790  nano scaling.yaml
+  791  kubectl apply -f scaling.yaml
+  792  kubectl get cronjobs
+  793  kubectl get deployment hello-minikube -w
+  794  kubectl get deployment hello-minikube -w
+  795  kubectl get cronjobs
+  796  kubectl get jobs
+  797  kubectl get deployment hello-minikube
+  798  kubectl get jobs
+  799  kubectl get cronjobs
+  800  kubectl get jobs
+  801  kubectl get deployment hello-minikube
+  802  pwd
+  803  ls
+  804  cp scaling.yaml /Spolecny/Odevzdat/IT4/SK2/Pecenka
+  805  cp scaling.yaml /spolecny/odevzdat/IT4/SK2/Pecenka
+  806  ls /
+  807  ls /mnt
+  808  ls /media
+  809  ls /media/$USER
+  810  ls /NALEZENA/CESTA/Spolecny/odevzdat/IT4/SK2/Pecenka/
+  811  cp scaling.yaml /spolecny/python/odevzdat/IT4/SK2/Pecenka
+  812  cd ~
+  813  ls scaling.yaml
+  814  cp scaling.yaml /home/pecenkaa23/spolecny/python/odevzdat/IT4/SK2/Pecenka/
+  815  ls ~/spolecny/python/odevzdat/IT4/SK2/Pecenka/
+  816  minikube ip
+  817  ping -c 3 192.168.49.2
+  818  kubectl expose deployment hello-minikube --type=NodePort --port=8080
+  819  kubectl get service hello-minikube
+  820  kubectl expose deployment hello-minikube --type=NodePort --port=8080
+  821  kubectl get service hello-minikube
+  822  kubectl delete service hello-minikube
+  823  python --version
+  824  python3 --version
+  825  sudo apt update
+  826  sudo apt install python3-venv python3-pip
+  827  mkdir -p ~/AI
+  828  cd ~/AI
+  829  python3 -m venv venv
+  830  source venv/bin/activate
+  831  pip install tensorflow-cpu
+  832  python -c "import tensorflow as tf; print(tf.__version__)"
+  833  nano k_xor.py
+  834  python k_xor.py
+  835  nano k_xor.py
+  836  python k_xor.py
+  837  cp ~/AI/k_xor.py ~/spolecny/python/odevzdat/IT4/SK2/Pecenka/
+  838  ls ~/spolecny/python/odevzdat/IT4/SK2/Pecenka/
+  839  deactivate
+  840  exit
+  841  mkdir -p ~/AI
+  842  cd ~/AI
+  843  python3 -m venv venv
+  844  source venv/bin/activate
+  845  cd ~/AI
+  846  source venv/bin/activate
+  847  pip install --upgrade pip
+  848  pip install pillow
+  849  pip install tensorflow-cpu
+  850  python3 -c "import tkinter; print('tkinter OK')"
+  851  nano drawapp.py
+  852  nano mnist.py
+  853  ls
+  854  python mnist.py
+  855  nano mnist.py
+  856  nano drawapp.py
+  857  python mnist.py
+  858  head -5 drawapp.py
+  859  python mnist.py
+  860  nano drawapp.py
+  861  head -3 drawapp.py
+  862  python mnist.py
+  863  cd ~/AI
+  864  cp drawapp.py mnist.py /home/pecenkaa23/spolecny/python/odevzdat/IT4/SK2/Pecenka/
+  865  cd cesta\k\projektu\AI
+  866  mkdir -p ~/AI
+  867  cd ~/AI
+  868  pwd
+  869  find ~ -type d -name "AI" 2>/dev/null
+  870  sudo apt update
+  871  sudo apt install python3 python3-venv python3-pip python3-tk
+  872  python3 -m venv .venv
+  873  source .venv/bin/activate
+  874  pip install pillow
+  875  pip install tensorflow-cpu
+  876  nano drawapp.py
+  877  nano mnist.py
+  878  python mnist.py
+  879  nano drawapp.py
+  880  python mnist.py
+  881  cat > drawapp.py << 'EOF'
+import traceback
+import tkinter as tk
+from PIL import Image, ImageDraw, ImageOps
+import numpy as np
+
+
+class DrawApp:
+    def __init__(self, model):
+        self.model = model
+
+        self.root = tk.Tk()
+        self.root.title("Nakresli číslici")
+
+        self.canvas = tk.Canvas(self.root, width=280, height=280, bg='white')
+        self.canvas.pack()
+
+        self.button_predict = tk.Button(self.root, text="Předpovědět", command=self.predict)
+        self.button_predict.pack(pady=2)
+
+        self.button_clear = tk.Button(self.root, text="Smazat", command=self.clear)
+        self.button_clear.pack(pady=2)
+
+        self.result = tk.Label(self.root, text="Nakresli číslici a klikni na Předpovědět",
+                               justify="left", font=("Arial", 12), wraplength=300)
+        self.result.pack(pady=6)
+
+        self.canvas.bind('<B1-Motion>', self.paint)
+
+        self.image = Image.new("L", (280, 280), 255)
+        self.draw = ImageDraw.Draw(self.image)
+
+        self.root.mainloop()
+
+    def paint(self, event):
+        x1, y1 = event.x - 12, event.y - 12
+        x2, y2 = event.x + 12, event.y + 12
+        self.canvas.create_oval(x1, y1, x2, y2, fill='black', outline='black')
+        self.draw.ellipse([x1, y1, x2, y2], fill=0)
+
+    def clear(self):
+        self.canvas.delete("all")
+        self.draw.rectangle([0, 0, 280, 280], fill=255)
+        self.result.config(text="Nakresli číslici a klikni na Předpovědět")
+
+    def predict(self):
+        print(">>> Kliknuto na
+
+
+
+  882  grep -c "Kliknuto" drawapp.py
+  883  pwd
+  884  ls -l
+  885  wc -l drawapp.py
+  886  head -5 drawapp.py
+  887  cp ~/Stažené/drawapp.py ~/AI/drawapp.py
+  888  cd ~/AI
+  889  rm drawapp.py
+  890  nano drawapp.py
+  891  grep -c "Kliknuto" drawapp.py
+  892  source venv/bin/activate
+  893  python mnist.py
+  894  cd ~/AI
+  895  rm mnist.py
+  896  nano mnist.py
+  897  source venv/bin/activate
+  898  python mnist.py
+  899  git --version
+  900  git config --global user.name "Adusczech"
+  901  git config --global user.email "pecenkaa23@sosehl.onmicrosoft.com" 
+  902  cd ~/AI
+  903  mkdir ~/AI_v2
+  904  cp drawapp.py mnist.py ~/AI_v2/
+  905  ls ~/AI_v2
+  906  git init -b main
+  907  printf "venv/\n.venv/\n__pycache__/\n" > .gitignore
+  908  cd ~/AI
+  909  grep -c "Kliknuto" drawapp.py
+  910  grep -c "RandomRotation" mnist.py
+  911  mkdir -p ~/AI_v2
+  912  cp drawapp.py mnist.py ~/AI_v2/
+  913  ls ~/AI_v2
+  914  rm drawapp.py mnist.py
+  915  nano drawapp.py
+  916  nano mnist.py
+  917  grep -c "Kliknuto" drawapp.py
+  918  grep -c "RandomRotation" mnist.py
+  919  git init -b main
+  920  git config user.name "Adusczech"
+  921  git config user.email "pecenkaa23@sosehl.onmicrosoft.com"
+  922  git add drawapp.py mnist.py
+  923  git status
+  924  git commit -m "První commit: původní kód od učitele (CNN MNIST a kreslení číslic)"
+  925  git remote add origin https://github.com/Adusczech/AI.git
+  926  git config credential.helper 'cache --timeout=3600'
+  927  git push -u origin main
+  928  cp ~/AI_v2/drawapp.py .
+  929  git diff --stat
+  930  git add drawapp.py
+  931  git commit -m "drawapp.py: lepší předzpracování kresby a zobrazení jistoty modelu" -m "Silnější štětec (8 -> 12 px). Ořez kolem číslice, zmenšení na 20 px a vycentrování do 28x28 podle těžiště jako v MNIST. Zobrazení jistoty modelu v % a top 3 tipů. Výsledek v hlavním okně místo messageboxu, ošetření chyb. Oprava bílého pozadí (255 místo 'white')."
+  932  cp ~/AI_v2/mnist.py .
+  933  git diff --stat
+  934  git add mnist.py
+  935  git commit -m "mnist.py: augmentace dat, Dropout a více epoch" -m "Augmentace (RandomRotation, RandomTranslation, RandomZoom) proti záměně jedničky se sedmičkou. Dropout 0.3 proti přeučení. 12 epoch místo 5, vstup přes layers.Input."
+  936  ls
+  937  nano README.md
+  938  printf "venv/\n.venv/\n__pycache__/\n" > .gitignore
+  939  git add README.md .gitignore
+  940  git commit -m "Dokumentace: README s postupem a popisem změn, .gitignore"
+  941  git add postup_terminal.txt
+  942  git commit -m "Přidán výpis příkazů z terminálu"
+  943  git log --oneline
+  944  git push
+  945  cd ~/AI
+  946  git status
+  947  git log --oneline
+  948  history > postup_terminal.txt
